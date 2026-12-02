@@ -1,0 +1,139 @@
+---
+import '../styles/generated.css';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { portfolioData } from '../data/portfolio';
+import { getRelativePath } from '../utils/paths';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = portfolioData.site.title,
+  description = portfolioData.site.description,
+  ogImage = portfolioData.site.ogImage,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, portfolioData.site.domain).href;
+const ogImageUrl = new URL(getRelativePath(ogImage), portfolioData.site.domain).href;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: portfolioData.personal.name,
+  url: portfolioData.site.domain,
+  email: `mailto:${portfolioData.personal.email}`,
+  jobTitle: 'Software & Security Engineering Candidate',
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Saveetha School of Engineering',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Guntur',
+    addressRegion: 'Andhra Pradesh',
+    addressCountry: 'IN',
+  },
+  sameAs: portfolioData.socials
+    .filter((s) => s.url.startsWith('http'))
+    .map((s) => s.url),
+  knowsAbout: [
+    'Cyber Security',
+    'JWT Authentication',
+    'OAuth 2.0',
+    'TOTP 2FA',
+    'RBAC',
+    'JavaScript',
+    'Python',
+    'React.js',
+    'Node.js',
+    'Express.js',
+    'MongoDB',
+    'PostgreSQL',
+    'Redis',
+    'Socket.IO',
+    'Docker',
+    'AWS',
+    'Google Gemini API',
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0A0A0B" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Favicons & Webmanifest -->
+    <link rel="icon" type="image/svg+xml" href={getRelativePath('/favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={getRelativePath('/favicon-32x32.png')} />
+    <link rel="icon" type="image/png" sizes="16x16" href={getRelativePath('/favicon-16x16.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={getRelativePath('/apple-touch-icon.png')} />
+    <link rel="manifest" href={getRelativePath('/site.webmanifest')} />
+
+    <!-- Preload critical self-hosted Fontsource faces -->
+    <link rel="preload" as="font" type="font/woff2" href={getRelativePath('/fonts/geist-sans-latin-400-normal.woff2')} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={getRelativePath('/fonts/geist-sans-latin-600-normal.woff2')} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={getRelativePath('/fonts/instrument-serif-latin-400-italic.woff2')} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={getRelativePath('/fonts/geist-mono-latin-400-normal.woff2')} crossorigin />
+
+    <!-- Primary SEO & Share Metadata -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="author" content={portfolioData.personal.name} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script src={getRelativePath('/theme-init.js')}></script>
+    <ClientRouter />
+  </head>
+
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+      <span class="custom-cursor-inner" id="custom-cursor-label"></span>
+    </div>
+
+    <Header />
+
+    <main id="main-content" class="w-full">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- Accessible Toast Notification -->
+    <div
+      id="toast-region"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-6 right-6 z-70 px-4 py-3 hairline-box font-mono text-xs pointer-events-none opacity-0 translate-y-2 transition-all duration-300 data-[visible=true]:opacity-100 data-[visible=true]:translate-y-0"
+      style="background-color: var(--surface-elevated); color: var(--text); border-color: var(--accent);"
+    ></div>
+
+    <script src="../scripts/motion.ts"></script>
+  </body>
+</html>

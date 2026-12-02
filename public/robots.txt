@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://SailokeshNalabothu.github.io/sitemap-index.xml

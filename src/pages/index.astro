@@ -1,0 +1,543 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import { portfolioData } from '../data/portfolio';
+import { getRelativePath } from '../utils/paths';
+
+const { hero, projects, capabilities, about, education, personal, socials } =
+  portfolioData;
+---
+
+<Layout
+  title={portfolioData.site.title}
+  description={portfolioData.site.description}
+  ogImage={portfolioData.site.ogImage}
+>
+  <!-- =====================================================================
+       HERO (exact 100svh fit; remaining sections enter on scroll)
+       ===================================================================== -->
+  <section
+    id="hero"
+    class="max-w-7xl mx-auto px-4 sm:px-8 min-h-[calc(100svh-4rem)] flex flex-col justify-between pt-6 sm:pt-8 pb-6 sm:pb-8"
+  >
+    <!-- Top: Availability Chip -->
+    <div data-hero-fade>
+      <span
+        class="inline-flex items-center px-3 py-1.5 hairline-box font-mono text-xs tracking-wide"
+        style="background-color: var(--surface); color: var(--text);"
+      >
+        {hero.availability}
+      </span>
+    </div>
+
+    <!-- Center: Large Word-Animated Name + Display Headline -->
+    <div class="my-auto py-6 sm:py-8 space-y-4 sm:space-y-6">
+      <p
+        class="hero-name flex flex-wrap gap-x-[0.26em] gap-y-1"
+        style="color: var(--text);"
+        aria-label={personal.name}
+      >
+        {personal.name.split(' ').map((word) => (
+          <span class="line-mask" aria-hidden="true">
+            <span data-hero-name-word class="line-mask-inner">{word}</span>
+          </span>
+        ))}
+      </p>
+
+      <h1 class="hero-display w-full" style="color: var(--text);">
+        <span class="flex flex-wrap gap-x-[0.22em]">
+          {hero.headlineLine1.split(' ').map((word) => (
+            <span class="line-mask">
+              <span data-hero-word class="line-mask-inner">{word}</span>
+            </span>
+          ))}
+        </span>
+        <span class="flex flex-wrap gap-x-[0.22em]">
+          <span class="line-mask">
+            <span data-hero-word class="line-mask-inner">
+              <em
+                data-hero-scramble={hero.headlineAccent}
+                class="font-serif-italic pr-[0.06em]"
+                style="color: var(--accent-text);"
+              >
+                {hero.headlineAccent}
+              </em>
+            </span>
+          </span>
+          {hero.headlineLine2.split(' ').map((word) => (
+            <span class="line-mask">
+              <span data-hero-word class="line-mask-inner">{word}</span>
+            </span>
+          ))}
+        </span>
+      </h1>
+    </div>
+
+    <!-- Bottom: Drawing Hairline -->
+    <div
+      data-hero-hairline
+      class="w-full h-px"
+      style="background-color: var(--border);"
+      aria-hidden="true"
+    />
+  </section>
+
+  <!-- =====================================================================
+       01 · WORK
+       ===================================================================== -->
+  <section id="work" class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pb-4">
+      <div class="lg:col-span-3">
+        <span class="line-mask">
+          <span data-numeral class="section-numeral" aria-hidden="true">01</span>
+        </span>
+      </div>
+      <div class="lg:col-span-9 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest block mb-2" style="color: var(--accent-text);">
+            Work
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight" style="color: var(--text);">
+            <span class="line-mask">
+              <span data-heading-line class="line-mask-inner">
+                Systems shipped with defensive defaults
+              </span>
+            </span>
+          </h2>
+        </div>
+        <span class="font-mono text-xs" style="color: var(--text-muted);">
+          {projects.length} case studies
+        </span>
+      </div>
+    </div>
+
+    <div data-hairline-draw class="w-full h-px mb-6" style="background-color: var(--border);" aria-hidden="true" />
+
+    <div data-work-stack class="space-y-6 lg:space-y-8">
+      {projects.map((project, idx) => (
+        <article
+          data-work-card
+          class={`hairline-box p-6 sm:p-10 will-change-transform ${
+            idx === 0 ? 'lg:sticky lg:top-[12vh]' : 'lg:sticky lg:top-[12vh]'
+          }`}
+          style="background-color: var(--surface);"
+        >
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs" style="color: var(--text-muted);">
+                <span style="color: var(--accent-text);">{project.index}</span>
+                <span>&middot;</span>
+                <span>{project.timeline}</span>
+                <span>&middot;</span>
+                <span>{project.role}</span>
+              </div>
+
+              <div class="space-y-2.5">
+                <h3
+                  class="text-3xl sm:text-4xl font-semibold tracking-tight"
+                  style="color: var(--text);"
+                  transition:name={`project-title-${project.slug}`}
+                >
+                  <a
+                    href={getRelativePath(`/work/${project.slug}`)}
+                    data-cursor="View"
+                    class="hover:opacity-80 transition-opacity"
+                  >
+                    {project.name}
+                  </a>
+                </h3>
+                <p class="font-serif-italic text-xl sm:text-2xl" style="color: var(--text-muted);">
+                  {project.subtitle}
+                </p>
+                <p class="text-sm sm:text-base leading-relaxed max-w-2xl" style="color: var(--text);">
+                  {project.oneLineProblem}
+                </p>
+              </div>
+
+              <div class="py-2.5 px-4 hairline-box inline-block" style="background-color: var(--bg);">
+                <span class="font-mono text-xs" style="color: var(--text);">
+                  {project.outcomeBadge}
+                </span>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                {project.stack.map((tech) => (
+                  <span
+                    class="font-mono text-[11px] px-2.5 py-1 hairline-box"
+                    style="color: var(--text-muted); background-color: var(--bg);"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              <div class="pt-1 flex flex-wrap items-center gap-4">
+                <a
+                  href={getRelativePath(`/work/${project.slug}`)}
+                  data-cursor="View"
+                  class="link-wipe font-mono text-xs uppercase tracking-widest min-h-[44px] py-2"
+                  style="color: var(--accent-text);"
+                >
+                  <span>Read case study</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-wipe font-mono text-xs uppercase tracking-widest min-h-[44px] py-2"
+                  style="color: var(--text);"
+                >
+                  <span>Repository</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-wipe font-mono text-xs uppercase tracking-widest min-h-[44px] py-2"
+                    style="color: var(--text);"
+                  >
+                    <span>Live demo</span>
+                    <span aria-hidden="true">&#8599;</span>
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div class="lg:col-span-5" transition:name={`project-media-${project.slug}`}>
+              <a
+                href={getRelativePath(`/work/${project.slug}`)}
+                data-cursor={project.demoVideo ? 'Play' : 'View'}
+                class="block hairline-box p-5 space-y-4 transition-colors"
+                style="background-color: var(--bg);"
+                aria-label={`Inspect ${project.name} architecture and case study`}
+              >
+                {project.demoVideo ? (
+                  <video
+                    data-demo-video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    width="640"
+                    height="360"
+                    poster={getRelativePath(project.demoVideo.poster)}
+                    aria-label={project.demoVideo.alt}
+                    class="w-full aspect-video object-cover"
+                  >
+                    {project.demoVideo.webm && (
+                      <source src={getRelativePath(project.demoVideo.webm)} type="video/webm" />
+                    )}
+                    {project.demoVideo.mp4 && (
+                      <source src={getRelativePath(project.demoVideo.mp4)} type="video/mp4" />
+                    )}
+                  </video>
+                ) : (
+                  <div class="space-y-3">
+                    <div class="flex items-center justify-between font-mono text-[11px] pb-2 hairline-b" style="color: var(--text-muted);">
+                      <span>ARCHITECTURE FLOW</span>
+                      <span>{project.threatModel.length} THREAT CONTROLS</span>
+                    </div>
+                    <ol class="space-y-2.5">
+                      {project.architecture.map((layer) => (
+                        <li class="flex items-start gap-3 text-xs">
+                          <span class="font-mono shrink-0" style="color: var(--accent-text);">
+                            {layer.step}
+                          </span>
+                          <div>
+                            <div class="font-medium" style="color: var(--text);">
+                              {layer.component}
+                            </div>
+                            <div class="leading-snug" style="color: var(--text-muted);">
+                              {layer.detail}
+                            </div>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       02 · CAPABILITIES
+       ===================================================================== -->
+  <section id="capabilities" class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-10 hairline-t">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pb-4">
+      <div class="lg:col-span-3">
+        <span class="line-mask">
+          <span data-numeral class="section-numeral" aria-hidden="true">02</span>
+        </span>
+      </div>
+      <div class="lg:col-span-9">
+        <span class="font-mono text-xs uppercase tracking-widest block mb-2" style="color: var(--accent-text);">
+          Capabilities
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight" style="color: var(--text);">
+          <span class="line-mask">
+            <span data-heading-line class="line-mask-inner">
+              Built in practice, tied to shipped systems
+            </span>
+          </span>
+        </h2>
+      </div>
+    </div>
+
+    <div data-hairline-draw class="w-full h-px mb-2" style="background-color: var(--border);" aria-hidden="true" />
+
+    <div>
+      {capabilities.map((cap, cIdx) => (
+        <div class={`py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start ${cIdx < capabilities.length - 1 ? 'hairline-b' : ''}`}>
+          <div class="lg:col-span-4 space-y-2">
+            <h3 class="text-xl font-semibold tracking-tight" style="color: var(--text);">
+              {cap.title}
+            </h3>
+            <div class="flex flex-wrap items-center gap-2 font-mono text-xs" style="color: var(--text-muted);">
+              <span>Built in:</span>
+              {cap.tiedProjects.map((proj, pIdx) => (
+                <>
+                  <a
+                    href={getRelativePath(`/work/${proj.slug}`)}
+                    class="link-wipe"
+                    style="color: var(--accent-text);"
+                  >
+                    {proj.name}
+                  </a>
+                  {pIdx < cap.tiedProjects.length - 1 && <span>/</span>}
+                </>
+              ))}
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 space-y-3">
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text);">
+              {cap.summary}
+            </p>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs" style="color: var(--text-muted);">
+              {cap.technologies.map((tech) => (
+                <span>{tech}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       03 · ABOUT (transparent cutout photo directly on background, no frame)
+       ===================================================================== -->
+  <section id="about" class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-10 hairline-t">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pb-4">
+      <div class="lg:col-span-3">
+        <span class="line-mask">
+          <span data-numeral class="section-numeral" aria-hidden="true">03</span>
+        </span>
+      </div>
+      <div class="lg:col-span-9">
+        <span class="font-mono text-xs uppercase tracking-widest block mb-2" style="color: var(--accent-text);">
+          About
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-semibold tracking-tight" style="color: var(--text);">
+          <span class="line-mask">
+            <span data-heading-line class="line-mask-inner">{about.heading}</span>
+          </span>
+        </h2>
+      </div>
+    </div>
+
+    <div data-hairline-draw class="w-full h-px mb-6" style="background-color: var(--border);" aria-hidden="true" />
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        {about.paragraphs.map((para) => (
+          <p class="text-base sm:text-lg leading-relaxed" style="color: var(--text);">
+            {para}
+          </p>
+        ))}
+      </div>
+
+      <!-- Transparent Cutout Portrait: no frame, border, or box -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div data-clip-reveal data-photo-parallax class="reveal-clip w-full max-w-[300px] sm:max-w-[320px] overflow-hidden">
+          <picture>
+            <source
+              type="image/avif"
+              srcset={`${getRelativePath(about.portrait.avif240)} 240w, ${getRelativePath(about.portrait.avif360)} 360w`}
+              sizes="(max-width: 768px) 240px, 320px"
+            />
+            <source
+              type="image/webp"
+              srcset={`${getRelativePath(about.portrait.webp240)} 240w, ${getRelativePath(about.portrait.webp360)} 360w`}
+              sizes="(max-width: 768px) 240px, 320px"
+            />
+            <img
+              src={getRelativePath(about.portrait.pngFallback)}
+              alt={about.portrait.alt}
+              width={about.portrait.width}
+              height={about.portrait.height}
+              loading="lazy"
+              decoding="async"
+              class="cutout-photo w-full h-auto aspect-3/4 object-cover object-top"
+            />
+          </picture>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       04 · EDUCATION (Saveetha, Intermediate, Class X)
+       ===================================================================== -->
+  <section id="education" class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-10 hairline-t">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pb-4">
+      <div class="lg:col-span-3">
+        <span class="line-mask">
+          <span data-numeral class="section-numeral" aria-hidden="true">04</span>
+        </span>
+      </div>
+      <div class="lg:col-span-9">
+        <span class="font-mono text-xs uppercase tracking-widest block mb-1.5" style="color: var(--accent-text);">
+          Education
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight" style="color: var(--text);">
+          <span class="line-mask">
+            <span data-heading-line class="line-mask-inner">Academic background</span>
+          </span>
+        </h2>
+      </div>
+    </div>
+
+    <div data-hairline-draw class="w-full h-px mb-2" style="background-color: var(--border);" aria-hidden="true" />
+
+    <div>
+      {education.map((edu, eIdx) => (
+        <div class={`py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 ${eIdx < education.length - 1 ? 'hairline-b' : ''}`}>
+          <div>
+            <div class="text-base sm:text-lg font-medium" style="color: var(--text);">
+              {edu.institution}
+            </div>
+            <div class="text-sm" style="color: var(--text-muted);">
+              {edu.credential} &middot; {edu.location}
+            </div>
+          </div>
+          <div class="font-mono text-xs sm:text-right shrink-0 space-y-0.5" style="color: var(--text-muted);">
+            <div>{edu.period}</div>
+            <div>{edu.grade}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       05 · CONTACT (one cohesive block; social and resume links appear ONCE here)
+       ===================================================================== -->
+  <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-10 hairline-t">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end pb-6">
+      <div class="lg:col-span-3">
+        <span class="line-mask">
+          <span data-numeral class="section-numeral" aria-hidden="true">05</span>
+        </span>
+      </div>
+      <div class="lg:col-span-9">
+        <span class="font-mono text-xs uppercase tracking-widest block mb-2" style="color: var(--accent-text);">
+          Contact
+        </span>
+        <h2 class="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-tight" style="color: var(--text);">
+          <span class="line-mask">
+            <span data-heading-line class="line-mask-inner">
+              Hiring for 2026–27 <em class="font-serif-italic" style="color: var(--accent-text);">security</em> or full-stack roles?
+            </span>
+          </span>
+        </h2>
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      <!-- Primary Email Actions -->
+      <div class="flex flex-wrap items-center gap-4">
+        <button
+          type="button"
+          data-copy-email={personal.email}
+          data-magnetic
+          data-tilt-3d
+          data-contact-item
+          data-cursor="Copy"
+          class="contact-3d-btn inline-flex items-center justify-center gap-3 px-6 min-h-[54px] min-w-[280px] font-mono text-sm sm:text-base cursor-pointer"
+          style="background-color: var(--accent); color: var(--accent-ink);"
+        >
+          <span class="contact-3d-layer inline-flex items-center gap-3">
+            <SocialIcons name="copy" class="w-4 h-4 shrink-0" />
+            <span data-copy-label>{personal.email}</span>
+          </span>
+        </button>
+
+        <a
+          href={`mailto:${personal.email}`}
+          data-tilt-3d
+          data-contact-item
+          class="contact-3d-secondary inline-flex items-center justify-center gap-3 px-6 min-h-[54px] hairline-box font-mono text-xs uppercase tracking-widest"
+          style="background-color: var(--surface); color: var(--text);"
+        >
+          <span class="contact-3d-layer inline-flex items-center gap-3">
+            <SocialIcons name="mail" class="w-4 h-4 shrink-0" />
+            <span>Open mail app</span>
+            <span class="contact-arrow" aria-hidden="true">&#8599;</span>
+          </span>
+        </a>
+      </div>
+
+      <!-- 3D Social & Resume Logo Cards (shown ONCE here) -->
+      <nav
+        aria-label="Social and resume links"
+        class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"
+      >
+        {socials.map((social) => {
+          const href = social.url.startsWith('/') ? getRelativePath(social.url) : social.url;
+          const isExternal = href.startsWith('http') || href.endsWith('.pdf');
+          return (
+            <a
+              href={href}
+              target={isExternal ? '_blank' : undefined}
+              rel={isExternal ? 'noopener noreferrer' : undefined}
+              data-astro-reload={href.endsWith('.pdf') ? '' : undefined}
+              data-tilt-3d
+              data-contact-item
+              class="contact-3d hairline-box p-4 min-h-[88px] flex flex-col justify-between gap-3"
+              style="background-color: var(--surface); color: var(--text);"
+            >
+              <div class="contact-3d-layer flex items-center justify-between">
+                <span class="contact-logo-wrap inline-flex items-center justify-center" style="color: var(--text);">
+                  <SocialIcons name={social.icon} class="w-5 h-5" />
+                </span>
+                <span class="contact-arrow font-mono text-xs" style="color: var(--text-muted);" aria-hidden="true">
+                  &#8599;
+                </span>
+              </div>
+
+              <div class="contact-3d-layer space-y-0.5">
+                <div class="font-mono text-xs uppercase tracking-wider font-medium" style="color: var(--text);">
+                  {social.name}
+                </div>
+                <div class="font-mono text-[11px] truncate" style="color: var(--text-muted);">
+                  {social.handle}
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </nav>
+    </div>
+  </section>
+</Layout>

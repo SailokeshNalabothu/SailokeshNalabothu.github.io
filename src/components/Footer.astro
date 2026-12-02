@@ -1,0 +1,16 @@
+---
+import { portfolioData } from '../data/portfolio';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="hairline-t mt-6" style="background-color: var(--bg);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+    <p class="font-mono text-xs" style="color: var(--text-muted);">
+      &copy; {year} {portfolioData.personal.name}
+    </p>
+    <p class="font-mono text-xs" style="color: var(--text-muted);">
+      {portfolioData.personal.location}
+    </p>
+  </div>
+</footer>

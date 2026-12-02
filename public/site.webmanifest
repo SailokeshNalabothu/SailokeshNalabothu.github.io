@@ -1,0 +1,19 @@
+{
+  "name": "Sai Lokesh Nalabothu — Portfolio",
+  "short_name": "Sai Lokesh",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#0A0A0B",
+  "background_color": "#0A0A0B",
+  "display": "standalone"
+}

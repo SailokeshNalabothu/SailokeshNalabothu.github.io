@@ -1,0 +1,257 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ThreatModelDiagram from '../../components/islands/ThreatModelDiagram';
+import { portfolioData, type ProjectCaseStudy } from '../../data/portfolio';
+import { getRelativePath } from '../../utils/paths';
+
+export function getStaticPaths() {
+  return portfolioData.projects.map((project, index) => {
+    const nextProject = portfolioData.projects[(index + 1) % portfolioData.projects.length];
+    return {
+      params: { slug: project.slug },
+      props: { project, nextProject },
+    };
+  });
+}
+
+interface Props {
+  project: ProjectCaseStudy;
+  nextProject: ProjectCaseStudy;
+}
+
+const { project, nextProject } = Astro.props;
+---
+
+<Layout
+  title={`${project.name} — Case Study | ${portfolioData.personal.name}`}
+  description={project.oneLineProblem}
+  ogImage={project.ogImage}
+>
+  <article class="max-w-7xl mx-auto px-4 sm:px-8 pt-10 sm:pt-14 pb-20">
+    <!-- Top Breadcrumb -->
+    <div class="pb-8 hairline-b flex flex-wrap items-center justify-between gap-4">
+      <a
+        href={getRelativePath('/#work')}
+        class="link-wipe font-mono text-xs uppercase tracking-widest min-h-[44px]"
+        style="color: var(--text-muted);"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>Back to work</span>
+      </a>
+
+      <div class="font-mono text-xs" style="color: var(--text-muted);">
+        CASE STUDY {project.index} &middot; {project.timeline}
+      </div>
+    </div>
+
+    <!-- Case Study Header -->
+    <header class="py-10 sm:py-14 space-y-6 hairline-b">
+      <h1
+        class="text-4xl sm:text-6xl font-semibold tracking-tight leading-none"
+        style="color: var(--text);"
+        transition:name={`project-title-${project.slug}`}
+      >
+        {project.name}
+      </h1>
+      <p class="font-serif-italic text-2xl sm:text-3xl" style="color: var(--accent-text);">
+        {project.subtitle}
+      </p>
+      <p class="text-base sm:text-lg max-w-3xl leading-relaxed" style="color: var(--text);">
+        {project.oneLineProblem}
+      </p>
+
+      <!-- Metadata Strip -->
+      <div class="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-6 font-mono text-xs hairline-t">
+        <div>
+          <div style="color: var(--text-muted);">ROLE</div>
+          <div class="mt-1" style="color: var(--text);">{project.role}</div>
+        </div>
+        <div>
+          <div style="color: var(--text-muted);">OUTCOME</div>
+          <div class="mt-1" style="color: var(--text);">{project.outcomeBadge}</div>
+        </div>
+        <div>
+          <div style="color: var(--text-muted);">STACK</div>
+          <div class="mt-1" style="color: var(--text);">{project.stack.join(' · ')}</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Demo Reel (if supplied) -->
+    {project.demoVideo && (
+      <section class="py-10 hairline-b" transition:name={`project-media-${project.slug}`}>
+        <div class="hairline-box p-2" style="background-color: var(--surface);">
+          <video
+            data-demo-video
+            muted
+            loop
+            playsinline
+            preload="none"
+            width="1280"
+            height="720"
+            poster={getRelativePath(project.demoVideo.poster)}
+            aria-label={project.demoVideo.alt}
+            class="w-full aspect-video object-cover"
+          >
+            {project.demoVideo.webm && (
+              <source src={getRelativePath(project.demoVideo.webm)} type="video/webm" />
+            )}
+            {project.demoVideo.mp4 && (
+              <source src={getRelativePath(project.demoVideo.mp4)} type="video/mp4" />
+            )}
+          </video>
+        </div>
+      </section>
+    )}
+
+    <!-- Problem -> Constraints -> Architecture -> Threat Model -> Result -> Links -->
+    <div>
+      <!-- 01 Problem -->
+      <section class="py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 hairline-b">
+        <div class="lg:col-span-4">
+          <span class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent-text);">
+            01 · Problem
+          </span>
+        </div>
+        <div class="lg:col-span-8">
+          <p class="text-base sm:text-lg leading-relaxed" style="color: var(--text);">
+            {project.problem}
+          </p>
+        </div>
+      </section>
+
+      <!-- 02 Constraints -->
+      <section class="py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 hairline-b">
+        <div class="lg:col-span-4">
+          <span class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent-text);">
+            02 · Constraints
+          </span>
+        </div>
+        <div class="lg:col-span-8">
+          <ul class="space-y-4">
+            {project.constraints.map((item, idx) => (
+              <li class="flex items-start gap-4 text-sm sm:text-base leading-relaxed" style="color: var(--text);">
+                <span class="font-mono text-xs pt-1 shrink-0" style="color: var(--text-muted);">
+                  0{idx + 1}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- 03 Architecture Diagram -->
+      <section class="py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 hairline-b" transition:name={!project.demoVideo ? `project-media-${project.slug}` : undefined}>
+        <div class="lg:col-span-4 space-y-2">
+          <span class="font-mono text-xs uppercase tracking-widest block" style="color: var(--accent-text);">
+            03 · Architecture
+          </span>
+          <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+            End-to-end request and boundary flow across client, API gateway, and storage layers.
+          </p>
+        </div>
+        <div class="lg:col-span-8">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {project.architecture.map((layer) => (
+              <div class="hairline-box p-5 space-y-2" style="background-color: var(--surface);">
+                <div class="font-mono text-xs" style="color: var(--accent-text);">
+                  STAGE {layer.step}
+                </div>
+                <h2 class="text-base font-semibold" style="color: var(--text);">
+                  {layer.component}
+                </h2>
+                <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">
+                  {layer.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 Threat Model & Security Decisions (Interactive Island) -->
+      <section class="py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 hairline-b">
+        <div class="lg:col-span-4 space-y-2">
+          <span class="font-mono text-xs uppercase tracking-widest block" style="color: var(--accent-text);">
+            04 · Threat Model
+          </span>
+          <p class="text-xs leading-relaxed" style="color: var(--text-muted);">
+            Interactive attack-surface mapping and implemented mitigations.
+          </p>
+        </div>
+        <div class="lg:col-span-8">
+          <ThreatModelDiagram client:idle nodes={project.threatModel} projectName={project.name} />
+        </div>
+      </section>
+
+      <!-- 05 Result -->
+      <section class="py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 hairline-b">
+        <div class="lg:col-span-4">
+          <span class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent-text);">
+            05 · Result
+          </span>
+        </div>
+        <div class="lg:col-span-8">
+          <ul class="space-y-3">
+            {project.results.map((res) => (
+              <li class="flex items-start gap-3 text-sm sm:text-base leading-relaxed" style="color: var(--text);">
+                <span class="w-1.5 h-1.5 rounded-full mt-2 shrink-0" style="background-color: var(--accent);" aria-hidden="true" />
+                <span>{res}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- 06 Links -->
+      <section class="py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-4">
+          <span class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent-text);">
+            06 · Links
+          </span>
+        </div>
+        <div class="lg:col-span-8 flex flex-wrap items-center gap-4">
+          <a
+            href={project.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-6 min-h-[48px] font-mono text-xs uppercase tracking-widest"
+            style="background-color: var(--accent); color: var(--accent-ink);"
+          >
+            <span>Source on GitHub</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 min-h-[48px] hairline-box font-mono text-xs uppercase tracking-widest"
+              style="background-color: var(--surface); color: var(--text);"
+            >
+              <span>Live deployment</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          )}
+        </div>
+      </section>
+    </div>
+
+    <!-- Next Case Study Switcher -->
+    <div class="mt-12 pt-10 hairline-t flex items-center justify-between">
+      <span class="font-mono text-xs uppercase tracking-widest" style="color: var(--text-muted);">
+        Next Case Study
+      </span>
+      <a
+        href={getRelativePath(`/work/${nextProject.slug}`)}
+        class="link-wipe text-xl sm:text-2xl font-semibold tracking-tight min-h-[44px]"
+        style="color: var(--text);"
+      >
+        <span>{nextProject.name}</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </article>
+</Layout>

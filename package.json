@@ -1,0 +1,36 @@
+{
+  "name": "sai-lokesh-portfolio",
+  "version": "1.0.0",
+  "description": "Personal developer portfolio of Sai Lokesh Nalabothu",
+  "type": "module",
+  "scripts": {
+    "css:build": "tailwindcss -i ./src/styles/global.css -o ./src/styles/generated.css --minify",
+    "predev": "npm run css:build",
+    "prestart": "npm run css:build",
+    "prebuild": "npm run css:build",
+    "prepreview": "npm run css:build",
+    "dev": "cross-env NAPI_RS_FORCE_WASI=true astro dev",
+    "start": "cross-env NAPI_RS_FORCE_WASI=true astro dev",
+    "build": "cross-env NAPI_RS_FORCE_WASI=true astro build",
+    "preview": "cross-env NAPI_RS_FORCE_WASI=true astro preview"
+  },
+  "dependencies": {
+    "@astrojs/compiler-binding-wasm32-wasi": "^0.5.3",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/sitemap": "^3.7.7",
+    "@bruits/satteri-wasm32-wasi": "^0.11.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "astro": "^7.4.12",
+    "cross-env": "^7.0.3",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5"
+  }
+}

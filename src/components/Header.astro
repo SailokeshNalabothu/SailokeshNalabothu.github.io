@@ -1,0 +1,101 @@
+---
+import { portfolioData } from '../data/portfolio';
+import { getRelativePath } from '../utils/paths';
+
+const navLinks = [
+  { label: 'Work', href: '/#work' },
+  { label: 'Capabilities', href: '/#capabilities' },
+  { label: 'About', href: '/#about' },
+  { label: 'Education', href: '/#education' },
+  { label: 'Contact', href: '/#contact' },
+];
+---
+
+<header
+  class="sticky top-0 z-50 w-full hairline-b"
+  style="background-color: var(--bg);"
+>
+  <div data-hero-fade class="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+    <!-- Brand -->
+    <a
+      href={getRelativePath('/')}
+      class="inline-flex items-center gap-2.5 min-h-[44px] pr-2"
+      aria-label="SL — Sai Lokesh Home"
+    >
+      <span
+        class="font-serif-italic text-2xl leading-none tracking-tight"
+        style="color: var(--text);"
+        aria-hidden="true"
+      >
+        {portfolioData.personal.monogram}
+      </span>
+      <span
+        class="font-mono text-xs uppercase tracking-widest hidden lg:inline"
+        style="color: var(--text-muted);"
+        aria-hidden="true"
+      >
+        {portfolioData.personal.shortName}
+      </span>
+    </a>
+
+    <!-- Anchor Navigation (Desktop) -->
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-2 lg:gap-4">
+      {navLinks.map((item) => (
+        <a
+          href={getRelativePath(item.href)}
+          class="link-wipe text-xs lg:text-sm font-medium min-h-[44px] min-w-[44px] px-2.5 py-2 justify-center"
+          style="color: var(--text);"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Utility Controls -->
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-theme-toggle
+        class="inline-flex items-center justify-center px-3 min-h-[44px] min-w-[44px] hairline-box font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer"
+        style="color: var(--text); background-color: var(--surface);"
+        aria-label="Toggle color theme"
+      >
+        <span data-theme-label>Light</span>
+      </button>
+
+      <button
+        id="mobile-nav-toggle"
+        type="button"
+        class="md:hidden inline-flex items-center justify-center px-3 min-h-[44px] min-w-[44px] hairline-box font-mono text-xs uppercase tracking-wider cursor-pointer"
+        style="color: var(--text); background-color: var(--surface);"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+      >
+        Menu
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden md:hidden hairline-t px-4 py-4"
+    style="background-color: var(--bg);"
+  >
+    <nav aria-label="Mobile" class="flex flex-col">
+      {navLinks.map((item, idx) => (
+        <a
+          href={getRelativePath(item.href)}
+          class="flex items-center justify-between py-3 px-2 hairline-b text-base font-medium min-h-[48px]"
+          style="color: var(--text);"
+        >
+          <span>{item.label}</span>
+          <span class="font-mono text-xs" style="color: var(--text-muted);">
+            0{idx + 1}
+          </span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

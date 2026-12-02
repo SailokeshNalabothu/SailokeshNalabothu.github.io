@@ -1,0 +1,28 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local source & internal working notes (deployed assets live in public/)
+/passport size image.jpeg
+/Resume.pdf
+/TODO.md
+/DESIGN_BRIEF.md
+.lighthouse*.json
+
+# OS Files
+.DS_Store
+Thumbs.db
